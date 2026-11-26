@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -50,7 +51,7 @@ import com.example.k_sudoku.ui.theme.myGreen
 import com.example.k_sudoku.ui.theme.myPurple
 import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalLocale
-import com.example.k_sudoku.ui.theme.sudokuCellBackground
+import com.example.k_sudoku.ui.theme.lightPurple
 import kotlin.time.Duration.Companion.milliseconds
 
 
@@ -169,7 +170,7 @@ fun SudokuScreen(
                     Box(
                         modifier = Modifier
                             .size(40.dp)
-                            .background(if (isHighlighted) sudokuCellBackground else Color.Transparent)
+                            .background(if (isHighlighted) lightPurple else Color.Transparent)
                             .drawBehind {
                                 val strokeWidthThin = 1.dp.toPx()
                                 val strokeWidthThick = 3.dp.toPx()
@@ -270,24 +271,28 @@ fun SudokuScreen(
             }
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(28.dp))
 
-        Box (modifier = Modifier.height(24.dp)) {
+        Box(
+            modifier = Modifier.height(32.dp),
+            contentAlignment = Alignment.Center
+        ) {
             solvedMessage?.let { message ->
-                Spacer(Modifier.height(16.dp))
                 Text(
                     text = message,
                     color = when {
                         message.contains("Congratulations") -> myGreen
                         message.contains("generated") -> Color.Black
                         else -> Color.Red
-
                     },
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp
+                    fontSize = 18.sp,
+                    textAlign = TextAlign.Center
                 )
             }
         }
+
+        Spacer(Modifier.height(28.dp))
 
         Button(
             onClick = {
@@ -297,13 +302,16 @@ fun SudokuScreen(
                 containerColor = myPurple,
                 contentColor = Color.White
             ),
-            enabled = !isGeneratedByComputer
-
+            shape = RoundedCornerShape(14.dp),
+            enabled = !isGeneratedByComputer,
+            modifier = Modifier
+                .fillMaxWidth(0.85f)
+                .height(50.dp)
         ) {
-            Text( if(isPaused) "Resume" else "Pause")
+            Text(if (isPaused) "Resume" else "Pause", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         }
 
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
 
         Button(
             onClick = {
@@ -313,12 +321,16 @@ fun SudokuScreen(
                 containerColor = myPurple,
                 contentColor = Color.White
             ),
-            enabled = remainingHints > 0 && !isGeneratedByComputer
+            shape = RoundedCornerShape(14.dp),
+            enabled = remainingHints > 0 && !isGeneratedByComputer,
+            modifier = Modifier
+                .fillMaxWidth(0.85f)
+                .height(50.dp)
         ) {
-            Text("Hint ($remainingHints)")
+            Text("Hint ($remainingHints)", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         }
 
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
 
         Button(
             onClick = {
@@ -332,14 +344,18 @@ fun SudokuScreen(
                         viewModel.pauseTimer()
                         "You didn't solve this sudoku board."
                     }
-            }
+                }
             },
             colors = ButtonDefaults.buttonColors(
                 containerColor = myPurple,
                 contentColor = Color.White
-            )
+            ),
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier
+                .fillMaxWidth(0.85f)
+                .height(50.dp)
         ) {
-            Text("Check solution")
+            Text("Check solution", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
