@@ -8,11 +8,12 @@ The app also includes a feature to automatically generate the complete solution 
 
 ## 📸 Screenshots
 
-<img src="https://github.com/user-attachments/assets/c6764760-1efb-4a18-bd7b-bdfa399b9212" style="width:300px; border-radius:10px;">
+<img style="width:500px; border-radius:10px;" alt="sudoku1" src="https://github.com/user-attachments/assets/da2d1623-97ac-41a0-b051-5d9723be7533" />
 <br>
-<img src="https://github.com/user-attachments/assets/6e4e1814-0536-4e06-b2ce-919f52974a78" style="width:300px; border-radius:10px;">
+<img style="width:500px; border-radius:10px;" alt="sudoku2" src="https://github.com/user-attachments/assets/cda591eb-2302-4144-aa85-0faa8971b4a4" />
 <br>
-<img src="https://github.com/user-attachments/assets/02ce3ec1-7be4-43a3-979e-237df086ac1e" style="width:300px; border-radius:10px;">
+<img style="width:500px; border-radius:10px;" alt="sudoku3" src="https://github.com/user-attachments/assets/0ed1c094-02e6-44ce-9dd7-e683fb6e5efc" />
+
 
 ---
 
